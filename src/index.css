@@ -1,0 +1,347 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:           #F5F0E7;
+  --card-bg:      #FFFDF9;
+  --text:         #2D2D2D;
+  --text-sub:     #6B6B6B;
+  --accent:       #5F8B7A;
+  --accent-light: #8BAE9A;
+  --accent-pale:  #EBF3EE;
+  --border:       #E8E2D8;
+  --tag-bg:       #D8EDE5;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+#root {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 画面共通 ── */
+.screen {
+  flex: 1;
+  padding: 48px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  animation: fadeUp 0.25s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── クーシー ── */
+.cushie-bubble {
+  margin-bottom: 36px;
+}
+
+.cushie-bubble.small {
+  margin-bottom: 24px;
+}
+
+.cushie-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.cushie-sub {
+  font-size: 14px;
+  color: var(--text-sub);
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+.cushie-text {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.cushie-bubble.small .cushie-text {
+  font-size: 19px;
+}
+
+/* ── 気分選択 ── */
+.mood-select {
+  padding-top: 60px;
+}
+
+.mood-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mood-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+
+.mood-btn:hover,
+.mood-btn:active {
+  border-color: var(--accent-light);
+  background: var(--accent-pale);
+  transform: translateY(-1px);
+}
+
+.mood-emoji {
+  font-size: 22px;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.mood-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ── 実験リスト ── */
+.experiments {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.experiment-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+
+.experiment-card:hover,
+.experiment-card:active {
+  border-color: var(--accent-light);
+  transform: translateY(-1px);
+}
+
+.experiment-card.featured {
+  border-color: var(--accent-light);
+  background: var(--accent-pale);
+}
+
+.exp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.exp-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.exp-tag {
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--tag-bg);
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.exp-short {
+  font-size: 13px;
+  color: var(--text-sub);
+  line-height: 1.5;
+}
+
+/* ── 実験詳細 ── */
+.experiment-detail {
+  gap: 20px;
+}
+
+.exp-detail-card {
+  flex: 1;
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 32px 24px;
+}
+
+.exp-detail-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.exp-detail-desc {
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--text);
+  white-space: pre-line;
+}
+
+.timer-section {
+  margin-top: 36px;
+  display: flex;
+  justify-content: center;
+}
+
+.timer-start-btn {
+  padding: 12px 32px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.timer-start-btn:hover {
+  opacity: 0.85;
+}
+
+/* タイマー */
+.timer {
+  display: flex;
+  justify-content: center;
+}
+
+.done-btn {
+  padding: 16px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  transition: opacity 0.15s;
+}
+
+.done-btn:hover {
+  opacity: 0.85;
+}
+
+/* ── 実験後 ── */
+.experiment-end {
+  padding-top: 80px;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.restart-btn {
+  margin-top: 48px;
+  padding: 13px 40px;
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent-light);
+  border-radius: 24px;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.restart-btn:hover {
+  background: var(--accent-pale);
+}
+
+/* ── タイトル画面 ── */
+.title-screen {
+  padding-top: 56px;
+  padding-bottom: 56px;
+  justify-content: space-between;
+}
+
+.title-top {
+  display: flex;
+  align-items: center;
+}
+
+.title-cushie-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.title-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 0 40px;
+}
+
+.title-heading {
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  margin-bottom: 28px;
+}
+
+.title-text {
+  font-size: 17px;
+  line-height: 2.1;
+  color: var(--text-sub);
+}
+
+.start-btn {
+  padding: 16px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  transition: opacity 0.15s;
+}
+
+.start-btn:hover {
+  opacity: 0.85;
+}
